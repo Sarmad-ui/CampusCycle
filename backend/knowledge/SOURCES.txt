@@ -1,0 +1,13 @@
+1. The Bikeshare Planning Guide (2018)
+Organization: Institute for Transportation and Development Policy (ITDP)
+URL: https://itdp.org/publication/the-bike-share-planning-guide/
+PDF: https://itdp.org/wp-content/uploads/2021/05/2018-Bikeshare-Planning-Guide.pdf
+
+2. Bike Share Station Siting Guide
+Organization: National Association of City Transportation Officials (NACTO)
+URL: https://nacto.org/publication/bike-share-station-siting-guide/
+PDF: https://nacto.org/wp-content/uploads/20160421_BikeShareStationSitingGuide.pdf
+
+3. Bike Sharing Demand Dataset
+Organization: Kaggle
+URL: https://www.kaggle.com/competitions/bike-sharing-demand/data

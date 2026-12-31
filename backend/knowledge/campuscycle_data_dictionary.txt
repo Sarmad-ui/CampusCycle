@@ -1,0 +1,141 @@
+# CampusCycle - Dataset Data Dictionary
+
+## 1. Dataset Overview
+
+CampusCycle uses the Bike Sharing Demand dataset from Kaggle.
+
+The dataset contains hourly bicycle rental records covering 2011 and 2012.
+
+The training dataset contains 10,886 records and 12 original columns.
+
+The target variable is count, which represents the total number of bicycle rentals during an hour.
+
+## 2. Original Dataset Variables
+
+### datetime
+Description: Date and hourly timestamp of the rental record.
+
+Format: YYYY-MM-DD HH:MM:SS
+
+Used to extract hour, weekday, month and year.
+
+### season
+Description: Season of the year.
+
+Values:
+1 = Spring
+2 = Summer
+3 = Fall
+4 = Winter
+
+### holiday
+Description: Indicates whether the date is a holiday.
+
+Values:
+0 = Not a holiday
+1 = Holiday
+
+### workingday
+Description: Indicates whether the day is neither a weekend nor a holiday.
+
+Values:
+0 = Non-working day
+1 = Working day
+
+### weather
+Description: Weather condition during the rental period.
+
+Values:
+1 = Clear, few clouds or partly cloudy
+2 = Mist or cloudy conditions
+3 = Light rain, light snow or thunderstorm conditions
+4 = Heavy rain, snow, fog or severe weather conditions
+
+### temp
+Description: Actual temperature in Celsius.
+
+### atemp
+Description: Feels-like temperature in Celsius.
+
+### humidity
+Description: Relative humidity.
+
+### windspeed
+Description: Wind speed.
+
+### casual
+Description: Number of rentals made by non-registered users.
+
+### registered
+Description: Number of rentals made by registered users.
+
+### count
+Description: Total number of bicycle rentals during the hour.
+
+Formula:
+count = casual + registered
+
+This is the prediction target.
+
+## 3. Engineered Features Used by CampusCycle
+
+CampusCycle extracts additional features from datetime.
+
+### hour
+The hour of the day, from 0 to 23.
+
+### weekday
+The day of the week, where Monday = 0 and Sunday = 6.
+
+### month
+The month of the year, from 1 to 12.
+
+### year
+The calendar year extracted from datetime.
+
+### hour_type
+A combined categorical feature made from hour and workingday.
+
+Format:
+hour_workingday
+
+Example:
+17_1 means 5 PM on a working day.
+17_0 means 5 PM on a non-working day.
+
+## 4. Features Used by the Prediction Model
+
+The CampusCycle prediction model uses these ten features:
+
+1. season
+2. holiday
+3. weather
+4. hour_type
+5. weekday
+6. month
+7. year
+8. temp
+9. humidity
+10. windspeed
+
+The variables casual and registered are not used as input features because they directly contribute to the target variable count.
+
+The variable atemp is also not included in the current model's feature list.
+
+## 5. Dataset Limitations
+
+The dataset covers only 2011 and 2012.
+
+It does not contain actual rental records for 2026 or other future years.
+
+Predictions for years outside the training period should be treated as extrapolations rather than validated forecasts.
+
+The dataset represents a particular bike-sharing system and may not represent every city or university campus.
+
+## 6. Important Interpretation
+
+A higher count means more bicycles were rented during an hour.
+
+Weather, temperature, humidity, season, working days and time of day can help explain variations in rental demand.
+
+The dataset contains historical observations, not guaranteed future rental demand.

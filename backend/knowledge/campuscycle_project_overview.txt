@@ -1,0 +1,191 @@
+# CampusCycle - Project Overview
+
+## 1. Project Introduction
+
+CampusCycle is a bicycle rental demand intelligence platform.
+
+It combines machine learning, data analytics, historical rental information and Retrieval-Augmented Generation (RAG).
+
+The purpose is to help users understand bicycle rental patterns, explore historical demand and estimate rental demand using weather, time and calendar information.
+
+## 2. Main Project Components
+
+### Dashboard
+
+Displays important bicycle rental statistics, including:
+
+- Total rentals
+- Average hourly rentals
+- Average daily rentals
+- Busiest hour
+- Busiest month
+
+It also displays charts showing hourly demand, monthly demand and demand patterns.
+
+### Analytics
+
+Provides historical rental analysis through interactive charts and filters.
+
+Users can explore rental trends by date range, season, weather and working day.
+
+### Prediction
+
+Uses a trained machine learning model to estimate hourly bicycle rental demand.
+
+Users provide:
+- Date and time
+- Season
+- Holiday status
+- Weather condition
+- Working day status
+- Temperature
+- Humidity
+- Wind speed
+
+The model returns an estimated number of bicycle rentals.
+
+### Records
+
+Displays historical rental records.
+
+Users can search, filter and explore available records.
+
+### RAG Assistant
+
+The RAG assistant allows users to ask questions about bicycle sharing, urban mobility, rental demand and CampusCycle documentation.
+
+It retrieves relevant information from a local knowledge base and uses Google's Gemini API to generate grounded answers.
+
+The assistant should identify the sources used for its answers.
+
+## 3. Machine Learning Model
+
+CampusCycle uses a Linear Regression model for bicycle rental demand prediction.
+
+The model is stored in:
+
+backend/models/model.joblib
+
+The saved artifact contains:
+- Trained machine learning pipeline
+- Feature columns
+- Evaluation metrics
+- Train-test split information
+
+## 4. Model Features
+
+The model uses ten features:
+
+- season
+- holiday
+- weather
+- hour_type
+- weekday
+- month
+- year
+- temp
+- humidity
+- windspeed
+
+The target variable is count, representing the total number of hourly bicycle rentals.
+
+## 5. Model Evaluation
+
+The project evaluated a mean baseline, an hourly baseline and Linear Regression.
+
+### Mean Baseline
+
+MAE: 176.58
+RMSE: 233.93
+R-squared: -0.156
+
+### Hourly Baseline
+
+MAE: 95.13
+RMSE: 137.85
+R-squared: 0.599
+
+### Linear Regression
+
+MAE: 73.08
+RMSE: 97.58
+R-squared: 0.799
+
+Linear Regression performed better than both baselines according to these evaluation metrics.
+
+### Evaluation Metric Definitions
+
+MAE (Mean Absolute Error):
+Measures the average absolute difference between actual and predicted rental counts.
+
+RMSE (Root Mean Squared Error):
+Measures prediction error while penalizing larger errors more heavily.
+
+R-squared:
+Measures how much variation in the target variable is explained by the model.
+
+## 6. Backend Technology
+
+The backend uses Python and FastAPI.
+
+It provides API endpoints for:
+- Health checks
+- Dataset status
+- Historical records
+- Rental predictions
+- KPIs
+- Hourly trends
+- Monthly trends
+- Heatmap data
+- Model metrics
+
+Pandas is used for data loading, filtering and numerical analysis.
+
+Joblib is used to load the trained machine learning model.
+
+## 7. Frontend Technology
+
+The frontend uses React and Vite.
+
+Axios is used for communication with the backend API.
+
+Recharts is used to display interactive charts.
+
+Lucide React is used for interface icons.
+
+## 8. RAG Architecture
+
+The planned RAG system uses:
+
+- LangChain for document processing and retrieval
+- PyPDF for reading PDF documents
+- Text splitters for dividing documents into smaller chunks
+- Gemini embeddings for converting text into numerical vectors
+- FAISS for storing and searching vectors
+- Gemini language model for generating answers
+
+### RAG Workflow
+
+1. Load documents from the knowledge folder.
+2. Split documents into smaller chunks.
+3. Generate embeddings for the chunks.
+4. Store embeddings in a FAISS vector database.
+5. Receive a user's question.
+6. Retrieve the four most relevant chunks.
+7. Send the question and retrieved context to Gemini.
+8. Generate an answer based on the retrieved information.
+9. Display the answer with its sources.
+
+If the retrieved documents do not contain sufficient information, the assistant should explain that it cannot answer from the available sources.
+
+## 9. Dataset Limitations
+
+The project uses the Kaggle Bike Sharing Demand dataset, which covers 2011 and 2012.
+
+It contains historical observations and does not provide actual rental data for 2026.
+
+Predictions beyond the dataset's training period should not be presented as verified real-world forecasts.
+
+## 10. Project Objective
+
+CampusCycle aims to combine machine learning, data visualization and document-based question answering into one integrated bicycle rental demand intelligence platform.
