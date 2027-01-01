@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
 
-DATA_PATH = Path(os.getenv("DATA_PATH", "../data/train.csv"))
+DATA_PATH = Path(os.getenv("DATA_PATH", "data/train.csv"))
 MODEL_PATH = Path(os.getenv("MODEL_PATH", "models/model.joblib"))
 
 if not DATA_PATH.is_absolute():
